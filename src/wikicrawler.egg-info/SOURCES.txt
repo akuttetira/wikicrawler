@@ -1,3 +1,4 @@
+README.md
 pyproject.toml
 src/wikicrawler/config.py
 src/wikicrawler.egg-info/PKG-INFO
@@ -6,6 +7,8 @@ src/wikicrawler.egg-info/dependency_links.txt
 src/wikicrawler.egg-info/entry_points.txt
 src/wikicrawler.egg-info/requires.txt
 src/wikicrawler.egg-info/top_level.txt
+src/wikicrawler/cli/__init__.py
+src/wikicrawler/cli/crawl.py
 src/wikicrawler/crawler/__init__.py
 src/wikicrawler/crawler/fetcher.py
 src/wikicrawler/crawler/frontier.py

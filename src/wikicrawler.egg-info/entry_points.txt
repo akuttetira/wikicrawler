@@ -1,3 +1,2 @@
 [console_scripts]
 crawl = wikicrawler.cli.crawl:main
-search = wikicrawler.cli.search:main

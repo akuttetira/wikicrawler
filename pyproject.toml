@@ -14,7 +14,6 @@ dependencies = [
 
 [project.scripts]
 crawl = "wikicrawler.cli.crawl:main"
-search = "wikicrawler.cli.search:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
