@@ -25,5 +25,13 @@ class Storage:
             (query,)
         )
         return cursor.fetchall()
+    
+    def add(self, url, doc):
+        self.connection.execute("INSERT OR IGNORE INTO pages (url, title, text) VALUES (?, ?, ?)", (url, doc["title"], doc["text"]))
+
+        for link in doc["links"]:
+            self.connection.execute("INSERT OR IGNORE INTO links VALUES (?, ?)", (url, link))
+
+        self.connection.commit()
 
 
