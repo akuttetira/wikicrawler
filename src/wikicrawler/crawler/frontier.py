@@ -4,13 +4,13 @@ class Frontier:
 
     def __init__(self):
         self.backlog = deque()
-        self.seen = deque()
+        self.seen = set()
 
     def push(self, url):
         if url in self.seen:
             return
         self.backlog.append(url)
-        self.seen.append(url)
+        self.seen.add(url)
 
     def pop(self):
         return self.backlog.popleft()

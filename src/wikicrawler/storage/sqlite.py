@@ -26,6 +26,13 @@ class Storage:
         )
         return cursor.fetchall()
     
+    def searchTitle(self, title):
+        cursor = self.connection.execute("SELECT url FROM pages WHERE title = ?",
+            (title,)
+        )
+        row = cursor.fetchone()
+        return row[0] if row else None
+    
     def add(self, url, doc):
         self.connection.execute("INSERT OR IGNORE INTO pages (url, title, text) VALUES (?, ?, ?)", (url, doc["title"], doc["text"]))
 
@@ -33,5 +40,9 @@ class Storage:
             self.connection.execute("INSERT OR IGNORE INTO links VALUES (?, ?)", (url, link))
 
         self.connection.commit()
+
+    def getLinks(self, url):
+        cursor = self.connection.execute("SELECT target_url FROM links WHERE source_url = ?", (url, ))
+        return cursor.fetchall()
 
 
